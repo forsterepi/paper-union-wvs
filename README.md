@@ -10,12 +10,15 @@ Authors: Felix Forster, Jacques Wels
 
 1. Download this project from GitHub. If you are unfamiliar with cloning GitHub repositories, you can download the files by clicking the green "<> Code" button on the top of this page and select "Download ZIP".
 2. Download package `functionsUnionHealth`, which contains custom functions, from Github (see section "Further topics/Function package" below)
-3. Download datasets (see section "Further topics/Data sources" below)
-4. Run "run-project.R" in the main directory of this project (This takes some time and it might be more feasible to run it line by line. The tasks that take the most time are (1) fitting the models, as the dataset is large and we use country-specific cut-points, and (2) drawing samples repeatedly for creating the prediction plots (by function `functionsUnionHealth::evaluate_clm()`). All tasks that take a considerable amount of time are cached and run quickly from the second time onwards (see section "Further topics/Cache" below).)
-5. All plots and tables can be found in folder "Output". In addition, the scripts create a table called "result-section-predictions.docx", which contains the numbers used in the description of Figure 3 in the Results section of the article.
-6. With all objects in the cache, open "descriptives-text.qmd" in the main directory of this project. This is a Quarto file, which creates the first paragraph of the Results section. Click "Preview" to create a pdf file that contains the text with the numbers created from code. (If you have difficulties rendering a pdf, try changing the format in line 3 from pdf to html.)
+3. Create empty folders "Output", "Input", and "Cache" in the main directory. Make sure the first letter is upper-case.
+4. Download datasets (see section "Further topics/Data sources" below)
+5. Run "run-project.R" in the main directory of this project (This takes some time and it might be more feasible to run it line by line. The tasks that take the most time are (1) fitting the models, as the dataset is large and we use country-specific cut-points, and (2) drawing samples repeatedly for creating the prediction plots (by function `functionsUnionHealth::evaluate_clm()`). All tasks that take a considerable amount of time are cached and run quickly from the second time onwards (see section "Further topics/Cache" below).)
+6. All plots and tables can be found in folder "Output". In addition, the scripts create a table called "result-section-predictions.docx", which contains the numbers used in the description of Figure 3 in the Results section of the article.
+7. With all objects in the cache, open "descriptives-text.qmd" in the main directory of this project. This is a Quarto file, which creates the first paragraph of the Results section. Click "Preview" to create a pdf file that contains the text with the numbers created from code. (If you have difficulties rendering a pdf, try changing the format in line 3 from pdf to html.)
 
 ## Project structure
+
+After creating empty folders "Output", "Input", and "Cache", the project structure should be as follows:
 
 Folders:
 - Cache: An empty folder, which will hold cached objects (see section "Further topics/Cache" below)
@@ -146,17 +149,29 @@ V-Dem data is extracted using the `vdemdata` package directly in the R code, i.e
 
 ### Function package
 
-This project uses custom R functions, which have been extracted and put in their own R package, called `functionsUnionHealth`. We chose to create a seperate project in the form of a package to be able to use established infrastructure for testing and documenting functions. The package is not available on CRAN, only on GitHub. It is another repository of user "forsterepi", where this repository (`paper-union-wvs`) lives as well. In order to be able to run the code in this project, you need to install package `functionsUnionHealth`. You can install it by running the following code:
+This project uses custom R functions, which have been extracted and put in their own R package, called `functionsUnionHealth`. We chose to create a seperate project in the form of a package to be able to use established infrastructure for testing and documenting functions. The package is not available on CRAN, only on GitHub. It is another repository of user "forsterepi", where this repository (`paper-union-wvs`) lives as well. In order to be able to run the code in this project, you need to install package `functionsUnionHealth`. 
+
+We use the following functions:
+- coefs_clm(): Extracts coefficient table from our models
+- evaluate_clm(): Processes and evaluates our models
+
+The link to the project is: https://github.com/forsterepi/functionsUnionHealth
+
+You can install it by running the following code:
 
 ```r
 pak::pak("forsterepi/functionsUnionHealth")
 ```
 
-The link to the project is: https://github.com/forsterepi/functionsUnionHealth
+If `pak` results in an error, e.g., due to problems with git credentials, you can alternatively install the packagee manually by following these steps:
+1. Go to the repository page on GitHub (see link above)
+2. Download the files by clicking the green "<> Code" button on the top of the page and select "Download ZIP"
+3. Unzip the files. When unzipping into a folder, it is possible that the files end up in two folders with the same name, i.e., "functionsUnionHealth-master/functionsUnionHealth-master/...". Make sure there is only one folder and remove the "-master" at the end of the folder name, i.e., "functionsUnionHealth/..."
+4. Open the project in RStudio (or the folder in Positron) and use `devtools::install()` to manually install the package. You might need to install Rtools first.
 
-We use the following functions:
-- coefs_clm(): Extracts coefficient table from our models
-- evaluate_clm(): Processes and evaluates our models
+```r
+devtools::install()
+```
 
 ### Cache
 
