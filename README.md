@@ -163,10 +163,10 @@ You can install it by running the following code:
 pak::pak("forsterepi/functionsUnionHealth")
 ```
 
-If `pak` results in an error, e.g., due to problems with git credentials, you can alternatively install the packagee manually by following these steps:
+If `pak` results in an error, e.g., due to problems with git credentials, you can alternatively install the package manually by following these steps:
 1. Go to the repository page on GitHub (see link above)
 2. Download the files by clicking the green "<> Code" button on the top of the page and select "Download ZIP"
-3. Unzip the files. When unzipping into a folder, it is possible that the files end up in two folders with the same name, i.e., "functionsUnionHealth-master/functionsUnionHealth-master/...". Make sure there is only one folder and remove the "-master" at the end of the folder name, i.e., "functionsUnionHealth/..."
+3. Unzip the files. When unzipping into a folder, it is possible that the files end up in two folders with the same name, i.e., "functionsUnionHealth-master/functionsUnionHealth-master/...". Make sure there is only one folder and remove the "-master" at the end of the folder name, i.e., "functionsUnionHealth/...".
 4. Open the project in RStudio (or the folder in Positron) and use `devtools::install()` to manually install the package. You might need to install Rtools first.
 
 ```r
